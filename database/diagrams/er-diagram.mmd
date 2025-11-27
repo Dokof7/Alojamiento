@@ -1,0 +1,237 @@
+erDiagram
+    CLIENTS ||--o{ BOOKINGS : "makes"
+    ACCOMMODATIONS ||--o{ ROOMS : "has"
+    ROOM_TYPES ||--o{ ROOMS : "classifies"
+    ROOMS ||--o{ BOOKINGS : "is booked in"
+    BOOKINGS ||--o{ BOOKING_PAYMENTS : "generates"
+    BOOKINGS ||--o{ BOOKING_GUESTS : "registers"
+    BOOKINGS ||--o{ PRODUCT_ORDERS : "consumes"
+    PRODUCT_ORDERS ||--o{ ORDER_DETAILS : "contains"
+    PRODUCTS ||--o{ ORDER_DETAILS : "is ordered in"
+    PRODUCT_CATEGORIES ||--o{ PRODUCTS : "categorizes"
+    SUPPLIERS ||--o{ PRODUCTS : "supplies"
+    PRODUCTS ||--o{ INVENTORY_MOVEMENTS : "registers"
+    PRODUCT_ORDERS ||--o{ INVENTORY_MOVEMENTS : "triggers"
+    LINEN_ITEMS ||--o{ LINEN_INVENTORY : "stocks"
+    ACCOMMODATIONS ||--o{ LINEN_INVENTORY : "maintains"
+    ROOM_TYPES ||--o{ REQUIRED_LINEN : "requires"
+    LINEN_ITEMS ||--o{ REQUIRED_LINEN : "specifies"
+    ROOMS ||--o{ LINEN_ASSIGNMENT : "receives"
+    LINEN_ITEMS ||--o{ LINEN_ASSIGNMENT : "is assigned in"
+    LINEN_ITEMS ||--o{ LINEN_MOVEMENTS : "tracks"
+    ACCOMMODATIONS ||--o{ LINEN_MOVEMENTS : "manages"
+    ROOMS ||--o{ LINEN_MOVEMENTS : "relates to"
+
+    CLIENTS {
+        int id_cliente PK
+        string nombre "Client name"
+        string email "Contact email"
+        string telefono "Phone number"
+        string documento_identidad "ID document"
+        string tipo_documento "passport, dni, etc"
+        text direccion "Address"
+        date fecha_registro "Registration date"
+        string estado "active, inactive"
+    }
+
+    ACCOMMODATIONS {
+        int id_alojamiento PK
+        string nombre "Accommodation name"
+        string direccion "Address"
+        string telefono "Phone number"
+        string email "Contact email"
+        text descripcion "Description"
+        int numero_estrellas "Star rating"
+        string estado "active, inactive"
+    }
+
+    ROOM_TYPES {
+        int id_tipo PK
+        string nombre "simple, doble, suite, familiar"
+        int capacidad_minima "Min capacity"
+        int capacidad_maxima "Max capacity"
+        text descripcion "Description"
+        string estado "active, inactive"
+    }
+
+    ROOMS {
+        int id_cuarto PK
+        int id_alojamiento FK
+        int id_tipo FK
+        string numero_cuarto "Room number"
+        decimal precio_base_noche "Base price per night"
+        decimal precio_persona_adicional "Extra person price"
+        int piso "Floor number"
+        boolean tiene_vista "Has view"
+        string estado "disponible, ocupado, mantenimiento"
+        text notas "Notes"
+    }
+
+    BOOKINGS {
+        int id_reserva PK
+        int id_cliente FK
+        int id_cuarto FK
+        date fecha_checkin "Check-in date"
+        date fecha_checkout "Check-out date"
+        int num_personas "Number of guests - validated by capacity"
+        decimal precio_total_estimado "Estimated total price"
+        decimal precio_total_final "Final total price"
+        string estado "pendiente, checkin_realizado, checkout_realizado, cancelada"
+        datetime fecha_creacion "Creation date"
+        datetime fecha_modificacion "Modification date"
+        text notas "Notes"
+    }
+
+    BOOKING_PAYMENTS {
+        int id_pago PK
+        int id_reserva FK
+        string tipo_pago "checkin or checkout"
+        decimal monto "Payment amount"
+        int porcentaje "Percentage: 50% entry, 50% exit"
+        datetime fecha_pago "Payment date"
+        string metodo_pago "efectivo, tarjeta, transferencia"
+        string estado "pendiente, pagado, reembolsado"
+        string comprobante_url "Receipt URL"
+        string numero_referencia "Reference number"
+        text notas "Notes"
+    }
+
+    BOOKING_GUESTS {
+        int id_huesped_reserva PK
+        int id_reserva FK
+        string nombre_completo "Full name"
+        string documento_identidad "ID document"
+        int edad "Age"
+        string relacion "titular, acompañante, menor"
+        string nacionalidad "Nationality"
+        string telefono "Phone number"
+        text notas "Notes"
+    }
+
+    PRODUCT_CATEGORIES {
+        int id_categoria PK
+        string nombre "Category name"
+        text descripcion "Description"
+        string estado "active, inactive"
+    }
+
+    SUPPLIERS {
+        int id_proveedor PK
+        string nombre "Supplier name"
+        string contacto "Contact person"
+        string telefono "Phone number"
+        string email "Email"
+        text direccion "Address"
+        string ruc_dni "Tax ID"
+        string estado "active, inactive"
+    }
+
+    PRODUCTS {
+        int id_producto PK
+        int id_categoria FK
+        int id_proveedor FK
+        string codigo "Product code"
+        string nombre "Product name"
+        text descripcion "Description"
+        decimal precio_venta "Sale price"
+        decimal precio_compra "Purchase price"
+        int stock_actual "Current stock"
+        int stock_minimo "Minimum stock"
+        string unidad_medida "unit, kg, liter, etc"
+        string estado "active, inactive"
+    }
+
+    INVENTORY_MOVEMENTS {
+        int id_movimiento PK
+        int id_producto FK
+        int id_pedido FK "NULL if not order-related"
+        string tipo_movimiento "entrada, salida, ajuste, merma"
+        int cantidad "Quantity"
+        decimal costo_unitario "Unit cost"
+        decimal valor_total "Total value"
+        datetime fecha_movimiento "Movement date"
+        string motivo "Reason"
+        int id_usuario FK "User who registered"
+        text observaciones "Observations"
+    }
+
+    PRODUCT_ORDERS {
+        int id_pedido PK
+        int id_reserva FK
+        datetime fecha_pedido "Order date"
+        datetime fecha_entrega "Delivery date"
+        boolean entregado "Delivered flag"
+        decimal subtotal "Subtotal"
+        decimal descuento "Discount"
+        decimal total "Total amount"
+        string estado "pendiente, entregado, cancelado"
+        text observaciones "Observations"
+    }
+
+    ORDER_DETAILS {
+        int id_detalle PK
+        int id_pedido FK
+        int id_producto FK
+        int cantidad "Quantity"
+        decimal precio_unitario "Unit price"
+        decimal subtotal "Subtotal"
+        decimal descuento "Discount"
+        decimal total "Total"
+    }
+
+    LINEN_ITEMS {
+        int id_articulo PK
+        string nombre "sabanas, toallas, almohadas, cobijas"
+        text descripcion "Description"
+        string tipo "cama, baño, decoracion"
+        string talla_medida "Size/measure"
+        decimal costo_unitario "Unit cost"
+        int vida_util_dias "Useful life in days"
+        string estado "active, inactive"
+    }
+
+    LINEN_INVENTORY {
+        int id_inventario PK
+        int id_articulo FK
+        int id_alojamiento FK
+        int cantidad_total "Total quantity"
+        int cantidad_disponible "Available quantity"
+        int cantidad_en_uso "In use quantity"
+        int cantidad_lavanderia "In laundry quantity"
+        int cantidad_danada "Damaged quantity"
+        date fecha_ultima_actualizacion "Last update date"
+    }
+
+    REQUIRED_LINEN {
+        int id_requerimiento PK
+        int id_tipo FK "Room type"
+        int id_articulo FK "Linen item"
+        int cantidad_base "Base quantity"
+        int cantidad_por_persona "Quantity per extra person"
+        text notas "Notes"
+    }
+
+    LINEN_ASSIGNMENT {
+        int id_asignacion PK
+        int id_cuarto FK
+        int id_articulo FK
+        int cantidad_asignada "Assigned quantity"
+        date fecha_asignacion "Assignment date"
+        date fecha_retiro "Retrieval date"
+        string estado_articulos "bueno, regular, malo"
+        text observaciones "Observations"
+    }
+
+    LINEN_MOVEMENTS {
+        int id_movimiento_roperia PK
+        int id_articulo FK
+        int id_alojamiento FK
+        int id_cuarto FK "NULL if not room-related"
+        string tipo_movimiento "asignacion, retiro, lavado, reparacion, baja"
+        int cantidad "Quantity"
+        datetime fecha_movimiento "Movement date"
+        string estado_antes "State before: disponible, en_uso, lavanderia, danado"
+        string estado_despues "State after"
+        int id_usuario FK "User who registered"
+        text observaciones "Observations"
+    }

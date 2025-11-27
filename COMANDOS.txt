@@ -1,0 +1,101 @@
+# ========================================
+# COMANDOS PARA CONFIGURAR EL SISTEMA
+# ========================================
+
+# 1. EJECUTAR MIGRACIONES (CREAR TABLAS)
+php artisan migrate
+
+# 2. EJECUTAR SEEDERS (CREAR ROLES, PERMISOS Y USUARIOS)
+php artisan db:seed
+
+# O ejecutar todo junto (migrar y sembrar):
+php artisan migrate:fresh --seed
+
+# 3. LIMPIAR CACHE
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+# 4. OPTIMIZAR APLICACIÓN
+php artisan optimize
+
+# 5. CREAR ENLACE SIMBÓLICO PARA STORAGE
+php artisan storage:link
+
+# 6. INICIAR SERVIDOR DE DESARROLLO
+php artisan serve
+
+# ========================================
+# USUARIOS CREADOS AUTOMÁTICAMENTE
+# ========================================
+# 
+# Super Admin:
+#   Email: superadmin@alojamiento.com
+#   Password: password123
+#   Rol: super-admin
+#
+# Admin:
+#   Email: admin@alojamiento.com
+#   Password: password123
+#   Rol: admin
+#
+# Recepcionista:
+#   Email: recepcion@alojamiento.com
+#   Password: password123
+#   Rol: recepcionista
+#
+
+# ========================================
+# COMANDOS ÚTILES ADICIONALES
+# ========================================
+
+# Ver lista de rutas
+php artisan route:list
+
+# Ver lista de rutas solo de admin
+php artisan route:list --path=admin
+
+# Crear nuevo controlador
+php artisan make:controller NombreController
+
+# Crear nuevo modelo con migración
+php artisan make:model NombreModelo -m
+
+# Crear nuevo seeder
+php artisan make:seeder NombreSeeder
+
+# Rollback última migración
+php artisan migrate:rollback
+
+# Rollback todas las migraciones
+php artisan migrate:reset
+
+# Ver estado de migraciones
+php artisan migrate:status
+
+# ========================================
+# TINKER (CONSOLA INTERACTIVA)
+# ========================================
+
+# Abrir tinker
+php artisan tinker
+
+# Dentro de tinker, puedes ejecutar:
+# Ver todos los usuarios
+# User::all()
+
+# Ver usuarios con roles
+# User::with('roles')->get()
+
+# Crear nuevo usuario manualmente
+# $user = User::create(['name' => 'Nombre', 'email' => 'email@ejemplo.com', 'password' => bcrypt('password')]);
+
+# Asignar rol a usuario
+# $user->assignRole('admin');
+
+# Ver permisos de un usuario
+# $user->permissions;
+
+# Ver roles de un usuario
+# $user->roles;
